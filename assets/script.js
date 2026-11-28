@@ -47,6 +47,32 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
+  // Sticky header shadow on scroll
+  var head = document.querySelector('.site-head');
+  if (head) {
+    window.addEventListener('scroll', function () {
+      head.classList.toggle('scrolled', window.scrollY > 12);
+    }, { passive: true });
+  }
+
+  // Interactive conversation tabs
+  document.querySelectorAll('[data-tab-group]').forEach(function (group) {
+    var btns = group.querySelectorAll('[data-tab]');
+    var panels = group.querySelectorAll('[data-panel]');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var target = b.dataset.tab;
+        btns.forEach(function (x) {
+          x.classList.toggle('active', x === b);
+          x.setAttribute('aria-selected', x === b ? 'true' : 'false');
+        });
+        panels.forEach(function (p) {
+          p.classList.toggle('active', p.dataset.panel === target);
+        });
+      });
+    });
+  });
+
   // Pricing toggle (India / International) — demo only, no live prices invented
   var toggle = document.querySelectorAll('[data-currency]');
   toggle.forEach(function (b) {
